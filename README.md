@@ -80,15 +80,15 @@ rather than a download.
 - zram compressed swap in RAM, no swap on physical storage
 - Save to the USB stick on request; the running system lives in RAM
 
-## Not yet
+## Planned next
 
-- Verified on Pi 400 only. Pi 4 and Pi 5 are next, not yet measured.
-- Save-and-restore after removing the USB stick is not yet verified.
-- Firefox once exited on its own; the cause is not yet identified.
-- A 3D client reached the GPU but stopped on a texture-size limit
-  (4096×7168 atlas against a 4096×4096 GPU limit). No frames yet.
-- The Rust kernel still sees only part of the 4 GB RAM, and disk
-  filesystems, audio, and a full browser are unfinished there.
+- Make Zed editing fast and stable enough for daily use on the board.
+- Bring Save-and-restore to real media, so data survives a reboot.
+- Finish outward networking: DNS and Wi-Fi on the Rust kernel.
+- Add HDMI and USB audio drivers.
+- Launch a full browser (Chrome) on the Rust kernel.
+- Get the 3D client drawing on the Pi 400 GPU.
+- Measure the same setup on Pi 4 and Pi 5.
 
 ---
 
@@ -167,13 +167,12 @@ Raspberry Piのファームウェアを含む物で、ダウンロードでは�
 - RAM内の圧縮swap（zram）。物理ストレージにswapは作りません
 - 保存は指示した時にUSBメモリーへ。動いているシステムはRAM上にあります
 
-## まだのもの
+## これから予定してるもの
 
-- 実機確認は Pi 400 のみです。Pi 4 と Pi 5 は次で、まだ測っていません。
-- USBを抜いた後の保存と復元は、まだ確認できていません。
-- Firefoxが一度自然に終了しました。原因はまだ特定できていません。
-- 3DクライアントはGPUまで届きましたが、テクスチャ上限
-  （4096×7168のアトラスに対してGPU上限4096×4096）で止まりました。
-  描画はまだ0フレームです。
-- Rustカーネルはまだ4GB RAMの一部しか見えておらず、ディスクの
-  ファイルシステム、音声、本物のブラウザーは未完成です。
+- Zedの編集を、実機で日常に使える速さと安定さにする。
+- Saveと復元を実媒体で動かし、再起動してもデータが残るようにする。
+- Rustカーネルの外向きネットワーク、名前解決とWi-Fiを仕上げる。
+- HDMIとUSBの音声ドライバを入れる。
+- Rustカーネルで本物のブラウザー（Chrome）を起動する。
+- 3DクライアントをPi 400のGPUで描けるようにする。
+- 同じ構成をPi 4とPi 5でも測る。
