@@ -3,6 +3,8 @@
 Boots from USB. Runs from RAM. A Linux desktop for the Raspberry Pi 400,
 with a Rust kernel growing underneath it.
 
+![The desktop running on a Raspberry Pi 400, 2026-12-22](images/pi400-desktop-2026-12-22.jpg)
+
 | | |
 |---|---|
 | Verified on | Raspberry Pi 400 (BCM2711, 4 GB RAM) |
