@@ -8,13 +8,12 @@ with a Rust kernel growing underneath it.
 | | |
 |---|---|
 | Verified on | Raspberry Pi 400 (BCM2711, 4 GB RAM) |
-| Kernel | Written in Rust, about 794 KB, boots from USB into RAM |
-| Desktop | labwc with a Rust bar, on the Rust kernel |
-| Apps | Official Zed ARM64 running with a real Vulkan window |
-| CPU | All 4 cores online on the real board |
-| Updates | Kernel updates over SSH, no USB removal |
-| Input | 533 of 533 inputs taken, 0 overflows, measured on the board |
-| Screen copy | About 36 ms to about 19 ms with parallel scanout |
+| Desktop | Debian 13 arm64, labwc, Firefox ESR, Fcitx5/Mozc |
+| Image | 876 MiB preview image, not yet public |
+| Desktop ready | about 55 s on the real board |
+| Memory | 3777.6 MiB total, 1029.6 MiB used at the desktop |
+| Network | Wi-Fi and NTP verified on the board, SSH by public key |
+| After unplugging USB | SSH and the CLI keep running from RAM |
 
 ## What runs today
 
@@ -27,15 +26,13 @@ Rust SSH server, played Firefox video with HDMI audio, and kept running
 over SSH after the USB stick was physically removed. Vulkan sees the
 VideoCore VI GPU (V3D 4.2.14, Mesa 25.0.7).
 
-**The kernel track** is the current main line: a kernel written in Rust,
-about 794 KB, booting the same Pi 400 from USB into RAM. All 4 cores run
-on the real board, labwc and a Rust bar draw the desktop, and the
-official Zed ARM64 build runs with a real Vulkan window and saves files.
-Kernel updates arrive over SSH without removing the USB stick. On
-2026-12-24, text input in Zed on the real board became usable after
-fixing how the kernel reports process memory maps, parallel scanout
-brought a screen copy from about 36 ms to about 19 ms, and input was
-measured at 533 of 533 taken with 0 overflows.
+**The kernel track** is a kernel written in Rust. It boots the same Pi 400
+from USB, draws an unmodified Alpine Weston desktop on HDMI, and answers
+SSH over the wired LAN with a Rust SSH server. Existing desktop parts —
+Weston, Waybar, Foot, Thunar — run unmodified on top of it. On 2026-12-24,
+text input in Zed on the real board became usable after fixing how the
+kernel reports process memory maps, and parallel scanout brought a screen
+copy from about 36 ms to about 19 ms.
 
 ## Progress
 
@@ -52,18 +49,6 @@ measured at 533 of 533 taken with 0 overflows.
 - **Next** — Save-and-restore verification, Pi 4 and Pi 5 measurements,
   and arranging the source and redistribution terms for a public image.
 
-The earlier Debian desktop track, measured on the same board on
-2026-12-21, is still part of the picture:
-
-| | |
-|---|---|
-| Desktop | Debian 13 arm64, labwc, Firefox ESR, Fcitx5/Mozc |
-| Image | 876 MiB preview image, not yet public |
-| Desktop ready | about 55 s on the real board |
-| Memory | 3777.6 MiB total, 1029.6 MiB used at the desktop |
-| Network | Wi-Fi and NTP verified on the board, SSH by public key |
-| After unplugging USB | SSH and the CLI keep running from RAM |
-
 ## Downloads
 
 Not yet public. The preview image bundles Debian, the Linux kernel, and
@@ -73,8 +58,6 @@ SHA-256, and the writing steps when that is ready.
 
 ## What's inside
 
-- A Rust kernel (about 794 KB) with labwc and a Rust bar on top
-- Official Zed ARM64, unmodified desktop parts (Weston, Waybar, Foot, Thunar)
 - Debian 13 arm64 with a Wayland desktop (labwc, Waybar, Foot, Thunar)
 - Firefox ESR with Japanese input (Fcitx5/Mozc)
 - A Rust SSH server: public-key only, off by default
@@ -101,13 +84,12 @@ USBから起動して、RAMだけで動く。Raspberry Pi 400 用の Linux デ�
 | | |
 |---|---|
 | 実機確認 | Raspberry Pi 400（BCM2711、RAM 4GB） |
-| カーネル | Rust製、約794KB、USBからRAMへ起動 |
-| デスクトップ | Rustカーネル上でlabwcとRust製バー |
-| アプリ | 公式Zed ARM64が本物のVulkanウィンドウで動作 |
-| CPU | 実機で4コアすべて稼働 |
-| 更新 | USBを抜かずにSSH経由でカーネル更新 |
-| 入力 | 実機計測で入力533件中533件を取り込み、溢れ0件 |
-| 画面コピー | 並列scanoutで約36msから約19ms |
+| デスクトップ | Debian 13 arm64、labwc、Firefox ESR、Fcitx5/Mozc |
+| イメージ | 876 MiB のプレビュー版、まだ公開していません |
+| デスクトップ表示まで | 実機で約55秒 |
+| メモリー | 全体3777.6 MiB、デスクトップ表示時点で使用1029.6 MiB |
+| ネットワーク | 実機でWi-Fi接続と時刻同期を確認、SSHは公開鍵認証 |
+| USBを抜いた後 | SSHとCLIはRAM上で動き続けます |
 
 ## 今動いているもの
 
@@ -120,14 +102,12 @@ labwc のデスクトップ表示、Wi-Fi接続、時刻同期、Rust製SSHサ�
 抜いた後もSSHとCLIが動き続けることを確認しました。Vulkanからは
 VideoCore VI GPU（V3D 4.2.14、Mesa 25.0.7）が見えています。
 
-**カーネル系統**が今の本線です。Rustで書いた約794KBのカーネルが、
-同じ Pi 400 をUSBからRAMへ起動します。実機で4コアすべてが稼働し、
-labwcとRust製バーがデスクトップを描き、公式Zed ARM64が本物の
-Vulkanウィンドウで動いて保存もできます。カーネルの更新はUSBを抜かずに
-SSH経由で届きます。2026-12-24には、カーネルがプロセスのメモリー配置を
-返す方法を直して実機のZedで文字入力が使えるようになり、並列scanoutで
-画面コピーが約36msから約19msになり、入力は533件中533件を取り込み
-溢れ0件と測れました。
+**カーネル系統**は、Rustで書いたカーネルです。同じ Pi 400 をUSBから
+起動し、未改変のAlpine WestonデスクトップをHDMIに描き、有線LAN経由で
+Rust製SSHサーバーが応答します。Weston、Waybar、Foot、Thunarといった
+既製のデスクトップ部品が未改変でその上で動きます。2026-12-24には、
+カーネルがプロセスのメモリー配置を返す方法を直して実機のZedで文字入力が
+使えるようになり、並列scanoutで画面コピーが約36msから約19msになりました。
 
 ## 進行状況
 
@@ -141,17 +121,6 @@ SSH経由で届きます。2026-12-24には、カーネルがプロセスのメ�
 - **次** — 保存と復元の確認、Pi 4とPi 5の測定、公開イメージの
   ソース提供と再配布条件の整理。
 
-同じ基板で2026-12-21に測った、前のDebianデスクトップ系統も残っています。
-
-| | |
-|---|---|
-| デスクトップ | Debian 13 arm64、labwc、Firefox ESR、Fcitx5/Mozc |
-| イメージ | 876 MiB のプレビュー版、まだ公開していません |
-| デスクトップ表示まで | 実機で約55秒 |
-| メモリー | 全体3777.6 MiB、デスクトップ表示時点で使用1029.6 MiB |
-| ネットワーク | 実機でWi-Fi接続と時刻同期を確認、SSHは公開鍵認証 |
-| USBを抜いた後 | SSHとCLIはRAM上で動き続けます |
-
 ## ダウンロード
 
 まだ公開していません。プレビューイメージにはDebian、Linuxカーネル、
@@ -161,8 +130,6 @@ Raspberry Piのファームウェアが含まれるため、公開前にソー�
 
 ## 入っているもの
 
-- Rustカーネル（約794KB）と、その上のlabwcとRust製バー
-- 公式Zed ARM64、未改変のデスクトップ部品（Weston、Waybar、Foot、Thunar）
 - Waylandデスクトップ付きDebian 13 arm64（labwc、Waybar、Foot、Thunar）
 - 日本語入力付きFirefox ESR（Fcitx5/Mozc）
 - Rust製SSHサーバー。公開鍵認証のみ、既定ではOFF
