@@ -54,8 +54,6 @@ measured at 533 of 533 taken with 0 overflows.
   (file range allocation) went onto the real board over SSH and passed
   its on-board test, and a synthetic Save layout passed a 25/25
   round-trip including recovery from a damaged newest copy.
-- **Next** — Save-and-restore verification, Pi 4 and Pi 5 measurements,
-  and arranging the source and redistribution terms for a public image.
 
 The earlier Debian desktop track, measured on the same board on
 2026-12-21, is still part of the picture:
@@ -146,8 +144,6 @@ SSH経由で届きます。2026-12-24には、カーネルがプロセスのメ�
   Linux互換の第10弾（ファイルの範囲確保）がSSH経由で実機に入り、
   実機試験に合格。Saveの合成レイアウトも、最新が壊れた時の旧世代復元を
   含めて25/25の往復試験に合格しました。
-- **次** — 保存と復元の確認、Pi 4とPi 5の測定、公開イメージの
-  ソース提供と再配布条件の整理。
 
 同じ基板で2026-12-21に測った、前のDebianデスクトップ系統も残っています。
 
