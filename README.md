@@ -58,7 +58,7 @@ The earlier Debian desktop track, measured on the same board on
 | | |
 |---|---|
 | Desktop | Debian 13 arm64, labwc, Firefox ESR, Fcitx5/Mozc |
-| Image | 876 MiB preview image, not yet public |
+| Image | 876 MiB preview image, not published |
 | Desktop ready | about 55 s on the real board |
 | Memory | 3777.6 MiB total, 1029.6 MiB used at the desktop |
 | Network | Wi-Fi and NTP verified on the board, SSH by public key |
@@ -66,10 +66,9 @@ The earlier Debian desktop track, measured on the same board on
 
 ## Downloads
 
-Not yet public. The preview image bundles Debian, the Linux kernel, and
-Raspberry Pi firmware, so the source and redistribution terms are being
-arranged before any public download. This page will carry the image, its
-SHA-256, and the writing steps when that is ready.
+The Debian preview image is not published. It bundles Debian, the Linux
+kernel, and Raspberry Pi firmware, and it stays a step in the story
+rather than a download.
 
 ## What's inside
 
@@ -146,7 +145,7 @@ SSH経由で届きます。2026-12-24には、カーネルがプロセスのメ�
 | | |
 |---|---|
 | デスクトップ | Debian 13 arm64、labwc、Firefox ESR、Fcitx5/Mozc |
-| イメージ | 876 MiB のプレビュー版、まだ公開していません |
+| イメージ | 876 MiB のプレビュー版、公開しません |
 | デスクトップ表示まで | 実機で約55秒 |
 | メモリー | 全体3777.6 MiB、デスクトップ表示時点で使用1029.6 MiB |
 | ネットワーク | 実機でWi-Fi接続と時刻同期を確認、SSHは公開鍵認証 |
@@ -154,10 +153,9 @@ SSH経由で届きます。2026-12-24には、カーネルがプロセスのメ�
 
 ## ダウンロード
 
-まだ公開していません。プレビューイメージにはDebian、Linuxカーネル、
-Raspberry Piのファームウェアが含まれるため、公開前にソース提供と
-再配布の条件を整理しています。準備ができたら、イメージとSHA-256、
-書き込み手順をここに公開します。
+Debianのプレビューイメージは公開しません。Debian、Linuxカーネル、
+Raspberry Piのファームウェアを含む物で、ダウンロードではなく
+話の経緯として残します。
 
 ## 入っているもの
 
