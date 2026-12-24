@@ -39,21 +39,7 @@ measured at 533 of 533 taken with 0 overflows.
 
 ## Progress
 
-- **2026-12-21** — The Debian desktop booted on a real Pi 400 from USB:
-  Wi-Fi, clock sync, Rust SSH, HDMI audio, Firefox video, Vulkan GPU
-  detection, and continued SSH operation after physically removing the
-  USB stick were all measured on the board.
-- **2026-12-22** — The Rust kernel booted the same Pi 400 from USB, drew
-  an unmodified Alpine Weston desktop on HDMI, and passed SSH over the
-  wired LAN.
-- **2026-12-24** — On the Rust kernel, Zed text input became usable on
-  the real board, and parallel scanout brought a screen copy from about
-  36 ms to about 19 ms.
-- **2026-12-25** — The board ran about 10 hours continuously with labwc,
-  the Rust bar, and Zed up. The tenth round of Linux-compatibility work
-  (file range allocation) went onto the real board over SSH and passed
-  its on-board test, and a synthetic Save layout passed a 25/25
-  round-trip including recovery from a damaged newest copy.
+Dated results live in [PROGRESS.md](PROGRESS.md).
 
 The earlier Debian desktop track, measured on the same board on
 2026-12-21, is still part of the picture:
@@ -133,17 +119,7 @@ SSH経由で届きます。2026-12-24には、カーネルがプロセスのメ�
 
 ## 進行状況
 
-- **2026-12-21** — DebianデスクトップがPi 400実機でUSBから起動。
-  Wi-Fi、時刻同期、Rust SSH、HDMI音声、Firefox動画、Vulkan GPU検出、
-  USBを物理的に抜いた後のSSH継続を、すべて実機で測りました。
-- **2026-12-22** — Rustカーネルが同じPi 400をUSBから起動し、未改変の
-  Alpine WestonデスクトップをHDMIに描き、有線LAN経由のSSHが通りました。
-- **2026-12-24** — Rustカーネル上でZedの文字入力が実機で使えるように
-  なり、並列scanoutで画面コピーが約36msから約19msになりました。
-- **2026-12-25** — labwc、Rust製バー、Zedを上げたまま約10時間連続稼働。
-  Linux互換の第10弾（ファイルの範囲確保）がSSH経由で実機に入り、
-  実機試験に合格。Saveの合成レイアウトも、最新が壊れた時の旧世代復元を
-  含めて25/25の往復試験に合格しました。
+日付ごとの記録は [PROGRESS.md](PROGRESS.md) にあります。
 
 同じ基板で2026-12-21に測った、前のDebianデスクトップ系統も残っています。
 
