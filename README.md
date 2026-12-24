@@ -43,6 +43,7 @@ Dated results live in [PROGRESS.md](PROGRESS.md).
 What works today is in [CAPABILITY.md](CAPABILITY.md).
 How it works is in [ARCHITECTURE.md](ARCHITECTURE.md), and the earlier
 Debian build is in [DEBIAN.md](DEBIAN.md).
+Wallpapers are in [WALLPAPERS.md](WALLPAPERS.md).
 
 The earlier Debian desktop track, measured on the same board on
 2026-12-21, is still part of the picture:
@@ -126,6 +127,7 @@ SSH経由で届きます。2026-12-24には、カーネルがプロセスのメ�
 今できることは [CAPABILITY.md](CAPABILITY.md) にあります。
 仕組みは [ARCHITECTURE.md](ARCHITECTURE.md)、先に作ったDebian系統は
 [DEBIAN.md](DEBIAN.md) にあります。
+壁紙は [WALLPAPERS.md](WALLPAPERS.md) にあります。
 
 同じ基板で2026-12-21に測った、前のDebianデスクトップ系統も残っています。
 
