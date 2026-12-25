@@ -16,6 +16,16 @@
   its on-board test, and a synthetic Save layout passed a 25/25
   round-trip including recovery from a damaged newest copy.
 
+- **2026-12-25** — Linux-compatibility work reached round 31 on the real
+  board. The official Chrome 159 ARM64 build ran its version command on
+  the board from temporary RAM; showing a page is still to come, without
+  disabling its safety features. Save synthetic tests grew; real media
+  is next.
+- **2026-12-26** — Rounds 32–39 went onto the real board (hard links,
+  append mode, range zeroing, splice, tee, extra mouse buttons, poll
+  watch count, pipe end notification). 162 of 296 yardstick calls
+  recognised (54.7%), 67 with on-board records. Kernel about 956 KB.
+
 ---
 
 - **2026-12-21** — DebianデスクトップがPi 400実機でUSBから起動。
@@ -29,3 +39,9 @@
   Linux互換の第10弾（ファイルの範囲確保）がSSH経由で実機に入り、
   実機試験に合格。Saveの合成レイアウトも、最新が壊れた時の旧世代復元を
   含めて25/25の往復試験に合格しました。
+- **2026-12-25** — 基礎ABI改修が第31弾まで実機反映。公式Chrome 159 ARM64を
+  一時RAM配置で実機実行しversion確認、ページ表示は未達（安全機能は無効化しない）。
+  Saveは合成試験を積み増し、実媒体はこれから。
+- **2026-12-26** — 第32〜39弾を実機反映（ハードリンク、追記モード、範囲ゼロ化、
+  splice、tee、追加マウスボタン認識、poll監視数、pipe終了通知）。
+  認識162/296（54.7%）、実機確認の記録67/296。カーネル約956KB。

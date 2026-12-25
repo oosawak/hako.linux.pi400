@@ -1,18 +1,19 @@
 # What the Rust kernel can do today
 
-Updated 2026-12-25. Measured on a real Raspberry Pi 400.
+Updated 2026-12-26. Measured on a real Raspberry Pi 400.
 
-The kernel is written in Rust, about 927 KB, and boots from USB into RAM.
+The kernel is written in Rust, about 956 KB, and boots from USB into RAM.
 All 4 cores run, labwc and a Rust bar draw the desktop, and the official
 Zed ARM64 build runs with a real Vulkan window. The board ran about
 10 hours continuously with the desktop and Zed up, and kernel updates
 arrive over SSH without removing the USB stick.
 
 Against the 296 ARM64 Linux 5.10 system calls used as a fixed yardstick,
-147 are recognised. That is a count of recognised entry points, not a
-compatibility percentage: many recognised calls are partial, and the
-work so far also fixed the meaning and speed of calls that already
-existed.
+162 are recognised (54.7%), and 67 have on-board test records. That is a
+count of recognised entry points, not a compatibility percentage: many
+recognised calls are partial, and the work so far also fixed the meaning
+and speed of calls that already existed. Linux-compatibility work has
+reached round 39 on the real board.
 
 ## Desktop checklist
 
@@ -24,11 +25,11 @@ existed.
 | ● | SSH and a management shell | Works on the board |
 | ● | Terminal and Files | Alacritty and Files, operated on the board |
 | ◐ | Zed editing and saving | Runs and saves; speed and long-run stability are next |
-| ◐ | Linux compatibility for ordinary apps | Tenth round on the board; more APIs and polish to come |
+| ◐ | Linux compatibility for ordinary apps | Round 39 on the board; 162/296 recognised, 67 with on-board records |
 | ◐ | Save data to USB and restore it next boot | Synthetic round-trip 25/25; real media next |
 | ◐ | Networking | Wired LAN and SSH work; outward traffic, DNS, Wi-Fi next |
 | ◐ | Input and daily operation | Keyboard and mouse work; wheel and hotplug next |
-| ○ | Chrome in its standard safe configuration | Planned |
+| ◐ | Chrome in its standard safe configuration | Version command verified on the board; showing a page is planned next |
 | ○ | HDMI and USB audio | Planned |
 
 ● works on the board　◐ partly there　○ planned
@@ -56,17 +57,18 @@ recognised system calls are not claimed as fully compatible.
 
 # Rustカーネルで今できること
 
-更新：2026-12-25。Raspberry Pi 400 実機で測っています。
+更新：2026-12-26。Raspberry Pi 400 実機で測っています。
 
-カーネルはRust製で約927KB、USBからRAMへ起動します。4コアすべてが
+カーネルはRust製で約956KB、USBからRAMへ起動します。4コアすべてが
 稼働し、labwcとRust製バーがデスクトップを描き、公式Zed ARM64が
 本物のVulkanウィンドウで動きます。デスクトップとZedを上げたまま
 約10時間連続稼働し、カーネルの更新はUSBを抜かずにSSH経由で届きます。
 
 物差しにしているARM64 Linux 5.10のシステムコール296番号のうち、
-147番号を認識しています。これは入口の数で、互換率ではありません。
-認識している物にも部分的な物が多く、これまでの仕事には既にあった
-呼び出しの意味と速さの修正も多く含まれます。
+162番号を認識（54.7%）し、実機確認の記録が67番号あります。これは
+入口の数で、完全互換率ではありません。認識している物にも部分的な物が
+多く、これまでの仕事には既にあった呼び出しの意味と速さの修正も多く
+含まれます。基礎ABIの改修は第39弾まで実機に入っています。
 
 ## デスクトップの達成条件
 
@@ -78,11 +80,11 @@ recognised system calls are not claimed as fully compatible.
 | ● | SSHと管理シェル | 実機で動作 |
 | ● | TermとFiles | AlacrittyとFilesを実機で操作 |
 | ◐ | Zedの編集と保存 | 動いて保存もできる。速さと長時間の安定さが次 |
-| ◐ | 一般アプリ向けLinux互換 | 第10弾まで実機反映。APIと品質を継続 |
+| ◐ | 一般アプリ向けLinux互換 | 第39弾まで実機反映。認識162/296、実機記録67 |
 | ◐ | SaveでUSBへ保存して次回復元 | 合成往復25/25。実媒体が次 |
 | ◐ | ネットワーク | 有線LANとSSHは動作。外向き通信・名前解決・Wi-Fiが次 |
 | ◐ | 入力と日常操作 | キーボードとマウスは動作。wheelとhotplugが次 |
-| ○ | Chromeを通常の安全な構成で起動 | 予定 |
+| ◐ | Chromeを通常の安全な構成で起動 | version実行まで実機確認。ページ表示はこれから |
 | ○ | HDMI／USB音声 | 予定 |
 
 ● 実機で動作　◐ 部分的に到達　○ 予定
