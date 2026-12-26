@@ -1,6 +1,6 @@
 # How it works
 
-Updated 2026-12-25.
+Updated 2026-12-26.
 
 ## The loop
 
@@ -13,7 +13,7 @@ USB stick ──boot──▶ Rust kernel in RAM ──▶ desktop (labwc, Rust 
 ```
 
 The board boots from USB, and everything after that lives in RAM.
-The kernel itself is about 993 KB of Rust with no external crates.
+The kernel itself is about 1,013 KB of Rust with no external crates.
 While it runs from RAM, the next kernel is written to the USB stick
 over SSH, the board reboots, and the new kernel is what you measure.
 That loop is what made development fast: no re-imaging, no swapping
@@ -23,7 +23,7 @@ sticks, and the previous working kernel is kept for recovery.
 
 | Piece | What it is |
 |---|---|
-| Kernel | Rust, `no_std`, no external crates, about 993 KB |
+| Kernel | Rust, `no_std`, no external crates, about 1,013 KB |
 | Boot | Raspberry Pi firmware loads the kernel from USB; no UEFI |
 | Userland | Ordinary Linux programs, unmodified: labwc, Alacritty, Files, Zed |
 | Compatibility | Linux system calls implemented in the kernel, added in rounds measured on the board |
@@ -53,7 +53,7 @@ QEMU, then goes onto the board over SSH and is measured there.
 
 # 仕組み
 
-更新：2026-12-25。
+更新：2026-12-26。
 
 ## 回し方
 
@@ -66,7 +66,7 @@ USBメモリー ──起動──▶ RAM上のRustカーネル ──▶ デス
 ```
 
 基板はUSBから起動し、その後は全部RAMの中で動きます。カーネル自体は
-外部クレート無しのRustで約993KBです。RAMで動かしながら次のカーネルを
+外部クレート無しのRustで約1,013KBです。RAMで動かしながら次のカーネルを
 SSH経由でUSBへ書き、再起動すれば新しいカーネルをそのまま測れます。
 イメージを作り直すことも、USBを差し替えることもありません。前の
 動いていたカーネルは復旧用に残します。この回し方で開発が速くなりました。
@@ -75,7 +75,7 @@ SSH経由でUSBへ書き、再起動すれば新しいカーネルをそのま�
 
 | 部品 | 中身 |
 |---|---|
-| カーネル | Rust、`no_std`、外部クレート無し、約993KB |
+| カーネル | Rust、`no_std`、外部クレート無し、約1,013KB |
 | 起動 | Raspberry PiファームウェアがUSBからカーネルを読み込む。UEFIなし |
 | ユーザーランド | 無改変の普通のLinuxプログラム。labwc、Alacritty、Files、Zed |
 | 互換性 | Linuxシステムコールをカーネル側に実装し、実機で測りながら弾ごとに足す |

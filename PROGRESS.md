@@ -32,6 +32,16 @@
   transfer prototype; real sound on the board is next. Chrome still
   stops at its version command; showing a page is next.
 
+- **2026-12-26** — The board reached v144 by the evening. The rest of
+  the day was practical finishing rather than new entry points: RAM
+  growth about 1.8–2.0x faster in the slow case, large writev about
+  19% shorter, PTY input handling, synthetic Save integration across
+  four generations, and editor saves checked against Debian with the
+  same binary. 171 of 296 yardstick calls recognised (57.8%), 98 with
+  on-board records. Kernel about 1,013 KB. Against the desktop
+  checklist: 5 items basically there, 5 partly there, 2 not yet
+  (Chrome page display and real sound); that is not a completion rate.
+
 ---
 
 - **2026-12-21** — DebianデスクトップがPi 400実機でUSBから起動。
@@ -55,3 +65,10 @@
   Unixソケットまわりの細かい互換の積み上げ。認識171/296（57.8%）、
   実機確認の記録77/296。カーネル約993KB。音声は仮想PCM転送の試作までで、
   実機の音はこれから。Chromeはversion実行までで、ページ表示はこれから。
+- **2026-12-26** — 夕方に実機がv144まで進みました。残りの分は新しい
+  入口より実用側の詰めで、RAM拡張が遅い条件で約1.8〜2.0倍、大きな
+  writevが約19%短縮、PTY入力、Saveの4世代の合成統合、同じバイナリでの
+  エディタ保存のDebianとの照合です。認識171/296（57.8%）、実機確認の
+  記録98/296。カーネル約1,013KB。デスクトップの達成条件では基本達成5、
+  部分達成5、未達2（Chromeのページ表示と実機の音）で、完成率では
+  ありません。
