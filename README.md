@@ -58,6 +58,19 @@ The earlier Debian desktop track, measured on the same board on
 | Network | Wi-Fi and NTP verified on the board, SSH by public key |
 | After unplugging USB | SSH and the CLI keep running from RAM |
 
+And the current main line, the Rust kernel track, measured on the same
+board through 2026-12-26:
+
+| | |
+|---|---|
+| Kernel | Written in Rust, about 993 KB, boots from USB into RAM |
+| Desktop | labwc with a Rust bar; official Zed ARM64 with a real Vulkan window |
+| CPU | All 4 cores online on the real board |
+| Linux compatibility | 171 of 296 fixed yardstick calls recognised (57.8%), 77 with on-board records; recognised is not fully compatible |
+| Updates | Kernel updates over SSH, no USB removal |
+| Browser | Official Chrome 159 ARM64 runs its version command; showing a page is next |
+| Audio | Virtual PCM transfer prototype; real sound on the board is next |
+
 ## Downloads
 
 The Debian preview image is not published. It bundles Debian, the Linux
@@ -141,6 +154,18 @@ SSH経由で届きます。2026-12-24には、カーネルがプロセスのメ�
 | メモリー | 全体3777.6 MiB、デスクトップ表示時点で使用1029.6 MiB |
 | ネットワーク | 実機でWi-Fi接続と時刻同期を確認、SSHは公開鍵認証 |
 | USBを抜いた後 | SSHとCLIはRAM上で動き続けます |
+
+そして今の本線、Rustカーネル系統です。同じ基板で2026-12-26までに測った分です。
+
+| | |
+|---|---|
+| カーネル | Rust製、約993KB、USBからRAMへ起動 |
+| デスクトップ | labwcとRust製バー。公式Zed ARM64が本物のVulkanウィンドウで動作 |
+| CPU | 実機で4コアすべて稼働 |
+| Linux互換 | 固定比較296番号中171番号を認識（57.8%）、実機確認の記録77番号。認識数は完全互換率ではありません |
+| 更新 | USBを抜かずにSSH経由でカーネル更新 |
+| ブラウザー | 公式Chrome 159 ARM64がversion実行まで到達。ページ表示はこれから |
+| 音声 | 仮想PCM転送の試作まで。実機の音はこれから |
 
 ## ダウンロード
 
