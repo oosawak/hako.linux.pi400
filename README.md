@@ -8,14 +8,14 @@ with a Rust kernel growing underneath it.
 | | |
 |---|---|
 | Verified on | Raspberry Pi 400 (BCM2711, 4 GB RAM) |
-| Kernel | Written in Rust, about 956 KB, boots from USB into RAM |
+| Kernel | Written in Rust, about 993 KB, boots from USB into RAM |
 | Desktop | labwc with a Rust bar, on the Rust kernel |
 | Apps | Official Zed ARM64 running with a real Vulkan window |
 | CPU | All 4 cores online on the real board |
 | Updates | Kernel updates over SSH, no USB removal |
 | Input | 533 of 533 inputs taken, 0 overflows, measured on the board |
 | Screen copy | About 36 ms to about 19 ms with parallel scanout |
-| Linux compatibility | 162 of 296 fixed yardstick calls recognised (54.7%), 67 with on-board records; recognised is not fully compatible |
+| Linux compatibility | 171 of 296 fixed yardstick calls recognised (57.8%), 77 with on-board records; recognised is not fully compatible |
 
 ## What runs today
 
@@ -29,14 +29,14 @@ over SSH after the USB stick was physically removed. Vulkan sees the
 VideoCore VI GPU (V3D 4.2.14, Mesa 25.0.7).
 
 **The kernel track** is the current main line: a kernel written in Rust,
-about 956 KB, booting the same Pi 400 from USB into RAM. All 4 cores run
+about 993 KB, booting the same Pi 400 from USB into RAM. All 4 cores run
 on the real board, labwc and a Rust bar draw the desktop, and the
 official Zed ARM64 build runs with a real Vulkan window and saves files.
 Kernel updates arrive over SSH without removing the USB stick. On
 2026-12-24, text input in Zed on the real board became usable after
 fixing how the kernel reports process memory maps, parallel scanout
 brought a screen copy from about 36 ms to about 19 ms, and input was
-measured at 533 of 533 taken with 0 overflows. Through 2026-12-25–26, Linux-compatibility work reached round 39 on the real board, and the official Chrome 159 ARM64 build ran its version command there. Showing a page is planned next.
+measured at 533 of 533 taken with 0 overflows. Through 2026-12-25–26, Linux-compatibility work reached round 82 on the real board, stacking up small compatibility fixes around pipes, memfd, inotify, and Unix sockets. The official Chrome 159 ARM64 build ran its version command there; showing a page is planned next. Audio is at a virtual PCM transfer prototype; real sound on the board is planned next.
 
 ## Progress
 
@@ -66,7 +66,7 @@ rather than a download.
 
 ## What's inside
 
-- A Rust kernel (about 956 KB) with labwc and a Rust bar on top
+- A Rust kernel (about 993 KB) with labwc and a Rust bar on top
 - Official Zed ARM64, unmodified desktop parts (Weston, Waybar, Foot, Thunar)
 - Debian 13 arm64 with a Wayland desktop (labwc, Waybar, Foot, Thunar)
 - Firefox ESR with Japanese input (Fcitx5/Mozc)
@@ -94,14 +94,14 @@ USBから起動して、RAMだけで動く。Raspberry Pi 400 用の Linux デ�
 | | |
 |---|---|
 | 実機確認 | Raspberry Pi 400（BCM2711、RAM 4GB） |
-| カーネル | Rust製、約956KB、USBからRAMへ起動 |
+| カーネル | Rust製、約993KB、USBからRAMへ起動 |
 | デスクトップ | Rustカーネル上でlabwcとRust製バー |
 | アプリ | 公式Zed ARM64が本物のVulkanウィンドウで動作 |
 | CPU | 実機で4コアすべて稼働 |
 | 更新 | USBを抜かずにSSH経由でカーネル更新 |
 | 入力 | 実機計測で入力533件中533件を取り込み、溢れ0件 |
 | 画面コピー | 並列scanoutで約36msから約19ms |
-| Linux互換 | 固定比較296番号中162番号を認識（54.7%）、実機確認の記録67番号。認識数は完全互換率ではありません |
+| Linux互換 | 固定比較296番号中171番号を認識（57.8%）、実機確認の記録77番号。認識数は完全互換率ではありません |
 
 ## 今動いているもの
 
@@ -114,14 +114,14 @@ labwc のデスクトップ表示、Wi-Fi接続、時刻同期、Rust製SSHサ�
 抜いた後もSSHとCLIが動き続けることを確認しました。Vulkanからは
 VideoCore VI GPU（V3D 4.2.14、Mesa 25.0.7）が見えています。
 
-**カーネル系統**が今の本線です。Rustで書いた約956KBのカーネルが、
+**カーネル系統**が今の本線です。Rustで書いた約993KBのカーネルが、
 同じ Pi 400 をUSBからRAMへ起動します。実機で4コアすべてが稼働し、
 labwcとRust製バーがデスクトップを描き、公式Zed ARM64が本物の
 Vulkanウィンドウで動いて保存もできます。カーネルの更新はUSBを抜かずに
 SSH経由で届きます。2026-12-24には、カーネルがプロセスのメモリー配置を
 返す方法を直して実機のZedで文字入力が使えるようになり、並列scanoutで
 画面コピーが約36msから約19msになり、入力は533件中533件を取り込み
-溢れ0件と測れました。2026-12-25〜26には基礎ABIの改修が第39弾まで実機に入り、公式Chrome 159 ARM64が実機でversion実行まで到達しました。ページ表示はこれからです。
+溢れ0件と測れました。2026-12-25〜26には基礎ABIの改修が第82弾まで実機に入り、pipe・memfd・inotify・Unixソケットまわりの細かい互換を積み上げています。公式Chrome 159 ARM64は実機でversion実行まで到達し、ページ表示はこれからです。音声は仮想PCM転送の試作までで、実機の音はこれからです。
 
 ## 進行状況
 
@@ -150,7 +150,7 @@ Raspberry Piのファームウェアを含む物で、ダウンロードでは�
 
 ## 入っているもの
 
-- Rustカーネル（約956KB）と、その上のlabwcとRust製バー
+- Rustカーネル（約993KB）と、その上のlabwcとRust製バー
 - 公式Zed ARM64、未改変のデスクトップ部品（Weston、Waybar、Foot、Thunar）
 - Waylandデスクトップ付きDebian 13 arm64（labwc、Waybar、Foot、Thunar）
 - 日本語入力付きFirefox ESR（Fcitx5/Mozc）

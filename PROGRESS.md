@@ -25,6 +25,12 @@
   append mode, range zeroing, splice, tee, extra mouse buttons, poll
   watch count, pipe end notification). 162 of 296 yardstick calls
   recognised (54.7%), 67 with on-board records. Kernel about 956 KB.
+- **2026-12-26** — Rounds 40–82 went onto the real board, stacking up
+  small compatibility fixes around pipes, memfd, inotify, and Unix
+  sockets. 171 of 296 yardstick calls recognised (57.8%), 77 with
+  on-board records. Kernel about 993 KB. Audio reached a virtual PCM
+  transfer prototype; real sound on the board is next. Chrome still
+  stops at its version command; showing a page is next.
 
 ---
 
@@ -45,3 +51,7 @@
 - **2026-12-26** — 第32〜39弾を実機反映（ハードリンク、追記モード、範囲ゼロ化、
   splice、tee、追加マウスボタン認識、poll監視数、pipe終了通知）。
   認識162/296（54.7%）、実機確認の記録67/296。カーネル約956KB。
+- **2026-12-26** — 第40〜82弾を実機反映。pipe・memfd・inotify・
+  Unixソケットまわりの細かい互換の積み上げ。認識171/296（57.8%）、
+  実機確認の記録77/296。カーネル約993KB。音声は仮想PCM転送の試作までで、
+  実機の音はこれから。Chromeはversion実行までで、ページ表示はこれから。
